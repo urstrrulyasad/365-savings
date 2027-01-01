@@ -96,8 +96,21 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Attach Release APK to GitHub Release (on tag push)
+      - name: Publish Release APK to GitHub Release (tag push)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: android/app/build/outputs/apk/release/*.apk
+          generate_release_notes: true
+          make_latest: true
+
+      - name: Publish Release APK to GitHub Release (branch or manual run)
+        if: "!startsWith(github.ref, 'refs/tags/')"
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-build-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: 365 Vault Release APK (Build #${{ github.run_number }})
+          files: android/app/build/outputs/apk/release/*.apk
+          generate_release_notes: true
+          make_latest: true
