@@ -23,7 +23,8 @@ The AI Studio execution container runs Node.js without a Java JDK, Android SDK, 
 ## GitHub Actions Release APK Pipeline
 A workflow at `/.github/workflows/android-release-apk.yml` builds **only the Release APK** (`:app:assembleRelease`) on pushes to `main`, `v*` tags, or manual runs (`workflow_dispatch`), uploads `android/app/build/outputs/apk/release/*.apk` as a workflow artifact, and publishes the `.apk` directly under **GitHub Releases**.
 
-To output a signed `app-release.apk` instead of `app-release-unsigned.apk`, add these 4 repository secrets in GitHub (**Settings → Secrets and variables → Actions**):
+When these 4 secrets are not configured yet, the workflow generates a temporary signing key so the resulting `app-release.apk` still installs cleanly on devices (note: upgrading between runs without persistent secrets requires uninstalling the prior build first because the signing certificate changes).
+To sign with your own persistent release key, add these 4 repository secrets in GitHub (**Settings → Secrets and variables → Actions**):
 - `ANDROID_KEYSTORE_BASE64`: Base64-encoded `.jks`/`.keystore` file (`base64 -w 0 release.jks`)
 - `ANDROID_KEYSTORE_PASSWORD`: Keystore password
 - `ANDROID_KEY_ALIAS`: Signing key alias
