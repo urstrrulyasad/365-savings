@@ -1,0 +1,6 @@
+{
+  "name": "365 Vault",
+  "description": "Offline-first number-based 365 savings challenge app (numbers 1-365 totaling 66,795) with native Android Kotlin/Jetpack Compose source and interactive preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

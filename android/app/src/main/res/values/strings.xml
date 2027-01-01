@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">365 Vault</string>
+    <string name="notification_channel_name">Daily Savings Reminders</string>
+    <string name="notification_channel_description">Reminds you to pick any unpaid number for your 365 Vault challenge.</string>
+</resources>
