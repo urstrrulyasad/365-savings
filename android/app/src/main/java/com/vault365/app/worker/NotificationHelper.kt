@@ -73,14 +73,14 @@ class NotificationHelper @Inject constructor(
         )
 
         val bodyText = if (missingDaysCount > 0) {
-            "Daily reminder: Your 365 Vault challenge is waiting! You have $missingDaysCount missed day(s) — pick any unpaid number today to keep growing your savings."
+            "Daily reminder: Your 365 Days Money Saving Challenge is waiting! You have $missingDaysCount missed day(s) — pick any unpaid number today to keep growing your savings."
         } else {
-            "Daily reminder: Your 365 Vault challenge is waiting! Take a moment today to pick any unpaid number and keep your savings streak alive."
+            "Daily reminder: Your 365 Days Money Saving Challenge is waiting! Take a moment today to pick any unpaid number and keep your savings streak alive."
         }
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle(if (isTest) "365 Vault · Test Reminder" else "365 Vault · Daily Savings")
+            .setContentTitle(if (isTest) "365 Days Money Saving Challenge · Test" else "365 Days Money Saving Challenge")
             .setContentText(bodyText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(bodyText))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

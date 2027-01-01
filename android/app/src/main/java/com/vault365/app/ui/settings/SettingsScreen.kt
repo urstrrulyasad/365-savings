@@ -197,7 +197,7 @@ fun SettingsScreen(
                         }
                     } else if (state.reminderStatus == ReminderStatus.SystemNotificationsDisabled) {
                         Text(
-                            text = "Notifications are disabled in Android system settings for 365 Vault.",
+                            text = "Notifications are disabled in Android system settings for 365 Days Money Saving Challenge.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error,
                         )

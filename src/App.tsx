@@ -6,6 +6,7 @@ import {
   BellOff,
   Check,
   CheckCircle2,
+  DollarSign,
   Download,
   Edit3,
   Grid3X3,
@@ -183,8 +184,8 @@ export default function App() {
 
   const buildAmountFreeReminderMessage = (missingCount: number) =>
     missingCount > 0
-      ? `Daily reminder: Your 365 Vault challenge is waiting! You have ${missingCount} missed day(s) — pick any unpaid number today to keep growing your savings.`
-      : 'Daily reminder: Your 365 Vault challenge is waiting! Take a moment today to pick any unpaid number and keep your savings streak alive.';
+      ? `Daily reminder: Your 365 Days Money Saving Challenge is waiting! You have ${missingCount} missed day(s) — pick any unpaid number today to keep growing your savings.`
+      : 'Daily reminder: Your 365 Days Money Saving Challenge is waiting! Take a moment today to pick any unpaid number and keep your savings streak alive.';
 
   useEffect(() => {
     const checkAutoDailyReminder = () => {
@@ -205,7 +206,7 @@ export default function App() {
       }));
       if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
         try {
-          new Notification('365 Vault · Daily Savings', { body: message });
+          new Notification('365 Days Money Saving Challenge', { body: message });
         } catch {
           // Ignore browser notification restrictions inside iframe
         }
@@ -420,9 +421,12 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('home')}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 font-display text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
           >
-            365 Vault
+            <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-600 text-white shrink-0">
+              <DollarSign className="h-4 w-4" />
+            </span>
+            <span className="truncate max-w-[185px] sm:max-w-none">365 Days Money Saving Challenge</span>
           </button>
 
           <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
