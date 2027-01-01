@@ -81,7 +81,7 @@ export function createInitialChallenge(title: string, currencyCode: string): {
   const now = Date.now();
   const challenge: SavingsChallenge = {
     id,
-    title: title.trim() || '365 Vault Challenge',
+    title: title.trim() || '365 Days Money Saving Challenge',
     currencyCode: currencyCode.toUpperCase(),
     isCurrencyLocked: false,
     status: 'ACTIVE',
@@ -101,7 +101,7 @@ export function createInitialChallenge(title: string, currencyCode: string): {
 }
 
 export function createDefaultState(): VaultState {
-  const { challenge, numbers } = createInitialChallenge('365 Vault Challenge', 'INR');
+  const { challenge, numbers } = createInitialChallenge('365 Days Money Saving Challenge', 'INR');
   return {
     schemaVersion: 1,
     activeChallengeId: challenge.id,
@@ -127,7 +127,18 @@ export function loadVaultState(): VaultState {
     if (parsed.schemaVersion !== 1 || !Array.isArray(parsed.challenges) || parsed.challenges.length === 0) {
       return createDefaultState();
     }
-    return parsed;
+    return {
+      ...parsed,
+      challenges: parsed.challenges.map((c) => {
+        if (c.title === '365 Vault Challenge') {
+          return { ...c, title: '365 Days Money Saving Challenge' };
+        }
+        if (c.title.startsWith('365 Vault (')) {
+          return { ...c, title: c.title.replace(/^365 Vault \(/, '365 Days Money Saving Challenge (') };
+        }
+        return c;
+      }),
+    };
   } catch {
     return createDefaultState();
   }

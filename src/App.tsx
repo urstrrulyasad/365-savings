@@ -1418,7 +1418,7 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     const { challenge, numbers } = createInitialChallenge(
-                      newChallengeTitle || `365 Vault (${newChallengeCurrency})`,
+                      newChallengeTitle || `365 Days Money Saving Challenge (${newChallengeCurrency})`,
                       newChallengeCurrency,
                     );
                     setState((s) => ({
@@ -1553,7 +1553,10 @@ export default function App() {
                         }));
                         setToast(`Currency updated to ${c.code}.`);
                       } else {
-                        const { challenge, numbers } = createInitialChallenge(`365 Vault (${c.code})`, c.code);
+                        const { challenge, numbers } = createInitialChallenge(
+                          `365 Days Money Saving Challenge (${c.code})`,
+                          c.code,
+                        );
                         setState((s) => ({
                           ...s,
                           activeChallengeId: challenge.id,

@@ -408,7 +408,7 @@ fun ChallengeManagerSheet(
                         }
                         Button(
                             onClick = {
-                                onCreateChallenge(newTitle.ifBlank { "365 Vault ($newCurrencyCode)" }, newCurrencyCode)
+                                onCreateChallenge(newTitle.ifBlank { "365 Days Money Saving Challenge ($newCurrencyCode)" }, newCurrencyCode)
                                 newTitle = ""
                                 showCreateForm = false
                                 onDismiss()

@@ -302,7 +302,7 @@ fun SettingsScreen(
             },
             confirmButton = {
                 Button(onClick = {
-                    onCreateNewCurrencyChallenge("365 Vault (${candidate.code})", candidate.code)
+                    onCreateNewCurrencyChallenge("365 Days Money Saving Challenge (${candidate.code})", candidate.code)
                     lockedCurrencyCandidate = null
                 }) {
                     Text("Start New ${candidate.code} Challenge")

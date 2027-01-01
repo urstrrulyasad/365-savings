@@ -76,7 +76,7 @@ jobs:
               -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass "$CI_PASS" \
               -keypass "$CI_PASS" \
-              -dname "CN=365 Vault, O=365 Vault, C=US"
+              -dname "CN=365 Days Money Saving Challenge, O=365 Days Money Saving Challenge, C=US"
             echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
             echo "ANDROID_KEYSTORE_PASSWORD=$CI_PASS" >> "$GITHUB_ENV"
             echo "ANDROID_KEY_ALIAS=vault365" >> "$GITHUB_ENV"
@@ -133,7 +133,7 @@ jobs:
         with:
           tag_name: release-build-${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          name: 365 Vault Release APK (Build #${{ github.run_number }})
+          name: 365 Days Money Saving Challenge Release APK (Build #${{ github.run_number }})
           files: android/app/build/outputs/apk/release/*.apk
           generate_release_notes: true
           make_latest: true

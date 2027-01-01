@@ -1,6 +1,6 @@
-# 365 Vault — Native Android Build & Verification Guide
+# 365 Days Money Saving Challenge — Native Android Build & Verification Guide
 
-This directory contains the complete native Android Kotlin / Jetpack Compose / Material 3 / Room / Hilt / WorkManager project for **365 Vault**.
+This directory contains the complete native Android Kotlin / Jetpack Compose / Material 3 / Room / Hilt / WorkManager project for **365 Days Money Saving Challenge**.
 
 ## Build Environment Note
 The AI Studio execution container runs Node.js without a Java JDK, Android SDK, or `adb` binary, so binary `.apk` assembly cannot be run inside the web sandbox. To build and run on an Android 10+ device:

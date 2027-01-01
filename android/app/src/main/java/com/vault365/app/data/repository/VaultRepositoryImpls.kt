@@ -124,7 +124,7 @@ class ChallengeRepositoryImpl @Inject constructor(
 
         val defaultCurrency = settingsDao.getUserPreferencesOnce()?.defaultCurrencyCode ?: "INR"
         val created = createChallengeInternal(
-            title = "365 Vault Challenge",
+            title = "365 Days Money Saving Challenge",
             currencyCode = defaultCurrency,
             makeActive = true,
         )
@@ -155,7 +155,7 @@ class ChallengeRepositoryImpl @Inject constructor(
         val now = System.currentTimeMillis()
         val entity = SavingsChallengeEntity(
             id = id,
-            title = title.trim().ifBlank { "365 Vault Challenge" },
+            title = title.trim().ifBlank { "365 Days Money Saving Challenge" },
             currencyCode = currencyCode,
             isCurrencyLocked = false,
             status = ChallengeStatus.ACTIVE.name,
